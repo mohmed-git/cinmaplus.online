@@ -237,17 +237,29 @@ function latinOnlyName(title: Title): string {
 }
 
 /**
- * The UNIFIED title used for BOTH the browser-tab <title> AND the on-page H1.
- * Format (owner spec): "<النوع> <Latin name> مترجم اون لاين"
- *   فيلم Human Resource مترجم اون لاين
- *   مسلسل Love on the Turquoise Land مترجم اون لاين
- *   أنمي Naruto مترجم اون لاين
- * No year, no brand suffix.
+ * The browser-tab <title> shown in search results (owner spec).
+ *   Series / Anime → "مشاهدة <النوع> <Latin name> <سنة> مترجم جميع الحلقات اون لاين"
+ *     مشاهدة مسلسل Asia Insight 2012 مترجم جميع الحلقات اون لاين
+ *   Movie          → "مشاهدة فيلم <Latin name> <سنة> مترجم اون لاين"
+ *     مشاهدة فيلم Human Resource 2025 مترجم اون لاين
+ * Year is included when available; no brand suffix.
  */
 export function buildUnifiedTitle(title: Title, kind: DetailKind): string {
   const type = typeName(kind); // فيلم / مسلسل / أنمي
   const name = latinOnlyName(title);
-  return normalizeWhitespace(`${type} ${name} مترجم اون لاين`);
+  const year = title.year ? ` ${title.year}` : '';
+  // "جميع الحلقات" only makes sense for episodic works (series & anime).
+  const suffix = kind === 'movie' ? 'مترجم اون لاين' : 'مترجم جميع الحلقات اون لاين';
+  return normalizeWhitespace(`مشاهدة ${type} ${name}${year} ${suffix}`);
+}
+
+/**
+ * The on-page H1: the WORK NAME ONLY (Latin name, no type, no "مترجم", no year).
+ *   Asia Insight
+ *   Human Resource
+ */
+export function buildH1Title(title: Title): string {
+  return normalizeWhitespace(latinOnlyName(title));
 }
 
 const ARABIZED_WORDS: Record<string, string> = {
@@ -579,12 +591,12 @@ function buildSeoTeaser(title: Title, max: number, kind: DetailKind = 'movie'): 
 
 /**
  * The on-page display title.
- *  - With `kind` (detail pages) → the UNIFIED H1: "<النوع> <Latin name> مترجم اون لاين".
+ *  - With `kind` (detail pages) → the H1 = WORK NAME ONLY (Latin name).
  *  - Without `kind` (e.g. JSON-LD `name`, breadcrumbs) → the clean work name only,
  *    preserving the previous behaviour so structured data keeps the real entity name.
  */
 export function getDisplayTitle(title: Title, kind?: DetailKind): string {
-  if (kind) return buildUnifiedTitle(title, kind);
+  if (kind) return buildH1Title(title);
   return cleanBrand(title.clean_title);
 }
 
