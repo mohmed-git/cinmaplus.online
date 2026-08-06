@@ -1,7 +1,57 @@
 # Cloudflare Pages redirects.
 #
-# Episode pages are once again standalone (now served via SSR), so the old
-# 301s that folded /.../e/:episode back into the season page have been REMOVED
-# — they would otherwise hijack every valid episode URL.
-#
-# (Intentionally empty — add future redirects below.)
+# Fix Google 404s for stale image URLs that were indexed while images
+# were still hosted on the site domain. The real files now live on
+# Cloudflare R2 (posters) / TMDB (root hashes). 301 -> new location so
+# Googlebot stops hitting 404 and follows to the live asset.
+
+# 1) Legacy /images/<folder>/<file>  ->  R2 (drop the /images segment)
+/images/*   https://pub-7bd753a4463049929e562aa677ad4251.r2.dev/:splat   301
+
+# 2) Legacy bare TMDB poster hashes at site root  ->  TMDB CDN
+/1KWngIDmVU4YMJoKtbqx5Kj20Wf.jpg   https://image.tmdb.org/t/p/w500/1KWngIDmVU4YMJoKtbqx5Kj20Wf.jpg   301
+/1NmzJtWJ3F1X2Es1i6x0ABm5WpX.jpg   https://image.tmdb.org/t/p/w500/1NmzJtWJ3F1X2Es1i6x0ABm5WpX.jpg   301
+/1U02NBnFtkNMyYeRemFzJmQ6LPs.jpg   https://image.tmdb.org/t/p/w500/1U02NBnFtkNMyYeRemFzJmQ6LPs.jpg   301
+/2OjqkMkYjn7TmD9c3e44hsEoxQR.jpg   https://image.tmdb.org/t/p/w500/2OjqkMkYjn7TmD9c3e44hsEoxQR.jpg   301
+/2p0QyFnFLLuIpo21O14TQwEyEUi.jpg   https://image.tmdb.org/t/p/w500/2p0QyFnFLLuIpo21O14TQwEyEUi.jpg   301
+/39qIqi34FTFzHDpjn4w1HN3G5gG.jpg   https://image.tmdb.org/t/p/w500/39qIqi34FTFzHDpjn4w1HN3G5gG.jpg   301
+/3hdDhZFnQ524Tjs5ehiyrDzXJjA.jpg   https://image.tmdb.org/t/p/w500/3hdDhZFnQ524Tjs5ehiyrDzXJjA.jpg   301
+/4vwzm16cr1aoYPvlASK2GG8fdN7.jpg   https://image.tmdb.org/t/p/w500/4vwzm16cr1aoYPvlASK2GG8fdN7.jpg   301
+/5QaxyV8UMvNylkl3XL4RqgQkM2o.jpg   https://image.tmdb.org/t/p/w500/5QaxyV8UMvNylkl3XL4RqgQkM2o.jpg   301
+/5RGZGecVjL4xW7hPxQLYlbUkrcN.jpg   https://image.tmdb.org/t/p/w500/5RGZGecVjL4xW7hPxQLYlbUkrcN.jpg   301
+/5phdEYeSw6y9PyhqSfyZ4q2Wvqq.jpg   https://image.tmdb.org/t/p/w500/5phdEYeSw6y9PyhqSfyZ4q2Wvqq.jpg   301
+/5wr0B2AthuwEiOBE8dZyM3Q27tV.jpg   https://image.tmdb.org/t/p/w500/5wr0B2AthuwEiOBE8dZyM3Q27tV.jpg   301
+/5xhrElBkposRm1Tam7MbZJLYEFS.jpg   https://image.tmdb.org/t/p/w500/5xhrElBkposRm1Tam7MbZJLYEFS.jpg   301
+/6V2EnynbNcRDqJ7X8l7ye9SJYZ6.jpg   https://image.tmdb.org/t/p/w500/6V2EnynbNcRDqJ7X8l7ye9SJYZ6.jpg   301
+/8mEY2JdZXHLwWifNWqZh6eGs5sA.jpg   https://image.tmdb.org/t/p/w500/8mEY2JdZXHLwWifNWqZh6eGs5sA.jpg   301
+/8q9376GFWnjMgaxF1uUZejNcAlI.jpg   https://image.tmdb.org/t/p/w500/8q9376GFWnjMgaxF1uUZejNcAlI.jpg   301
+/9AbB2eAu6OtNO8rPkHcUG6dKdYh.jpg   https://image.tmdb.org/t/p/w500/9AbB2eAu6OtNO8rPkHcUG6dKdYh.jpg   301
+/9eCx1Mq3vO0gEloc2erTh9ntp5n.jpg   https://image.tmdb.org/t/p/w500/9eCx1Mq3vO0gEloc2erTh9ntp5n.jpg   301
+/AgWcZIZ3tptq6KqDHTJ5YvQWSmi.jpg   https://image.tmdb.org/t/p/w500/AgWcZIZ3tptq6KqDHTJ5YvQWSmi.jpg   301
+/ay3DddmNq5t73RCg56hfKSqijuX.jpg   https://image.tmdb.org/t/p/w500/ay3DddmNq5t73RCg56hfKSqijuX.jpg   301
+/cbZCOABOcJJhO9Up05fTRFns0iA.jpg   https://image.tmdb.org/t/p/w500/cbZCOABOcJJhO9Up05fTRFns0iA.jpg   301
+/ceeiqNUDGFCO1Fjj5S3xe2q0f52.jpg   https://image.tmdb.org/t/p/w500/ceeiqNUDGFCO1Fjj5S3xe2q0f52.jpg   301
+/euM7KSJoyHv4HyqSF8X858l8QOY.jpg   https://image.tmdb.org/t/p/w500/euM7KSJoyHv4HyqSF8X858l8QOY.jpg   301
+/gZFC7vgVHYdw1nA3LbSE0iSSvgM.jpg   https://image.tmdb.org/t/p/w500/gZFC7vgVHYdw1nA3LbSE0iSSvgM.jpg   301
+/giZppT9dXESJQzr6iwePN6v3GxR.jpg   https://image.tmdb.org/t/p/w500/giZppT9dXESJQzr6iwePN6v3GxR.jpg   301
+/hF6HEjGd2OfSS5Jmou0Tg273K2R.jpg   https://image.tmdb.org/t/p/w500/hF6HEjGd2OfSS5Jmou0Tg273K2R.jpg   301
+/i5AZYmKosyT24kApHlEONSdFA3S.jpg   https://image.tmdb.org/t/p/w500/i5AZYmKosyT24kApHlEONSdFA3S.jpg   301
+/iCLITSmiqOUpS7bU5NxNkUkP8Dz.jpg   https://image.tmdb.org/t/p/w500/iCLITSmiqOUpS7bU5NxNkUkP8Dz.jpg   301
+/jrWvvtNwtuE2FRRfK1W2LLeyl6t.jpg   https://image.tmdb.org/t/p/w500/jrWvvtNwtuE2FRRfK1W2LLeyl6t.jpg   301
+/jvVbMY0ss7faB8YShYXrNe2hdyJ.jpg   https://image.tmdb.org/t/p/w500/jvVbMY0ss7faB8YShYXrNe2hdyJ.jpg   301
+/m0odsEKoPHibdYINL0hSxRpllui.jpg   https://image.tmdb.org/t/p/w500/m0odsEKoPHibdYINL0hSxRpllui.jpg   301
+/mcVI7yQjXmreUQcyxRJ3dFTFszI.jpg   https://image.tmdb.org/t/p/w500/mcVI7yQjXmreUQcyxRJ3dFTFszI.jpg   301
+/o0uGALWu6pdCDxf6zxQ9eFZRdUq.jpg   https://image.tmdb.org/t/p/w500/o0uGALWu6pdCDxf6zxQ9eFZRdUq.jpg   301
+/oaZ0FkkUfy9v3JI0HigrIqiETS6.jpg   https://image.tmdb.org/t/p/w500/oaZ0FkkUfy9v3JI0HigrIqiETS6.jpg   301
+/qGH3UVFcQntnX2aJshMtGyWQ8W4.jpg   https://image.tmdb.org/t/p/w500/qGH3UVFcQntnX2aJshMtGyWQ8W4.jpg   301
+/qr92fRWybF8YjY83VG1Vcl6lfyw.jpg   https://image.tmdb.org/t/p/w500/qr92fRWybF8YjY83VG1Vcl6lfyw.jpg   301
+/t9M6WrfaXoZoGA4FTaZUQQKFoQn.jpg   https://image.tmdb.org/t/p/w500/t9M6WrfaXoZoGA4FTaZUQQKFoQn.jpg   301
+/vzLZqKK0IctgXcHxLkbzY5zq2Tw.jpg   https://image.tmdb.org/t/p/w500/vzLZqKK0IctgXcHxLkbzY5zq2Tw.jpg   301
+/wlc1GqVErZraE8MTzH8omw2j8GA.jpg   https://image.tmdb.org/t/p/w500/wlc1GqVErZraE8MTzH8omw2j8GA.jpg   301
+/xHtPdz9TXWsw3hVH6v8pPOG7VaO.jpg   https://image.tmdb.org/t/p/w500/xHtPdz9TXWsw3hVH6v8pPOG7VaO.jpg   301
+/xovVOC9pF1oVhOkSkuueH2PFA8Y.jpg   https://image.tmdb.org/t/p/w500/xovVOC9pF1oVhOkSkuueH2PFA8Y.jpg   301
+/y3RIGHtFkoaHlTzDPeADy319jib.jpg   https://image.tmdb.org/t/p/w500/y3RIGHtFkoaHlTzDPeADy319jib.jpg   301
+/y9LWB9VD9w3GIjqRpS0uYLk2EOX.jpg   https://image.tmdb.org/t/p/w500/y9LWB9VD9w3GIjqRpS0uYLk2EOX.jpg   301
+/yp2zt8NPaT1Jj2NPxiUha7uWT8f.jpg   https://image.tmdb.org/t/p/w500/yp2zt8NPaT1Jj2NPxiUha7uWT8f.jpg   301
+/yrVmiqEZj44SaVlic0Cv3GcW8UP.jpg   https://image.tmdb.org/t/p/w500/yrVmiqEZj44SaVlic0Cv3GcW8UP.jpg   301
+/zI2LKQtAcg4Dn3LRmyvGGzziBmT.jpg   https://image.tmdb.org/t/p/w500/zI2LKQtAcg4Dn3LRmyvGGzziBmT.jpg   301
